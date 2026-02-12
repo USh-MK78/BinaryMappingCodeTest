@@ -1,0 +1,16 @@
+[Name : Test2]
+
+[STBIN : 1]
+
+[Chunk : TestData3]
+{
+    INT_32
+    INT_32
+    INT_16
+    BYTEARRAY <4, 4>
+    FLOAT <SINGLE>
+    BOOLEAN
+    BYTE[8]
+}
+
+[STBIN : 0]

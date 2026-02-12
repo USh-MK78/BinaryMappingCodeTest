@@ -1,0 +1,47 @@
+[Name : Test]
+[Include : Test2.azbin]
+
+[STBIN : 1]
+
+[Chunk : TestData1]
+{
+    INT_32 // or [INT : SIZE<4>]
+    INT_32
+    INT_16
+    BYTEARRAY <5, 20> //BYTEARRAY, 5 (or ComponentName) => DataLength, 20 => Count
+    REF <TestData2> //or [REF : 1]
+
+    FLOAT <SINGLE>
+    BOOLEAN
+    ENUM <TestEnumValue, INT> //INT or BYTE, BOOLEAN only
+}
+
+[Chunk : TestData2]
+{
+    STRING <BYTE : 4, ENCODE : UTF-8>
+    UINT_16
+    [LOOP => [3]]
+    {
+        BYTE[3]
+        FLOAT <DOUBLE>
+        FLOAT <SINGLE>
+    }
+    INT_32
+    [OFFSET : Number] //3 (INT32)
+}
+
+[ENUM => SIZE : 6, TestEnumValue]
+{
+    <Test1 => 1>
+    <Test2 => 2>
+    <Test3 => 3>
+    <Test4 => 4>
+    <Test5 => 5>
+    <Test6 => 6>
+}
+
+
+
+[STBIN : End]
+
+
