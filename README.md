@@ -4,42 +4,127 @@
 # ファイルの内容  
 バイナリデータを独自の構造体に落とし込み、専用の読み込みプログラムを使うことで「構造体の可視化」と「I/O処理の簡素化」を行い、実際に出力されるバイナリデータのひな型として機能する。  
   
-例えば\[STBIN : 1\]と\[STBIN : 0\]はプログラムの始まりと終了を意味し、\[STBIN : 1\]以降のコードを「構造体」として扱う。  
+---  
+  
+# \[NAME : Name\]  
+\[NAME : Name\]はBinaryMappingの名前を決める要素を表す  
+  
+---  
+  
+# \[Include : { FilePath }\]  
+\[Include : { FilePath }\]は外部の*.azbinファイルを参照する際に必要となる  
+  
+---  
+  
+# ルート要素 \[MAP_ROOT : NAME\]  
+ルート要素を表すMAP_ROOTでは、\[Chunk : Name\]の集まりのうちいずれか1つを指定することでそのChunkをルート要素として指定する。  
+  
+---  
+  
+# \[Identifier : Name\]  
+\[Identifier : Name\]では、Chunk内の要素を表す際に名前を使用するかインデックスを使用するかを指定する。  
+  
+\[Name\]の場合
+  
+```
+[Chunk : TestData1]
+{
+    "0" | INT_32 // or [INT : SIZE<4>]
+    "1" | INT_32
+    "2" | INT_16
+    "3" | BYTEARRAY <5, 7> //BYTEARRAY, 5 (or ComponentName) => DataLength, 7 => Count | 1, 2, 1, 1
+    "4" | REF <TestData2> //or [REF : 1]
+    "5" | FLOAT <SINGLE>
+    "6" | BOOLEAN <1>
+    "7" | ENUM <TestEnumValue, INT> //INT or BYTE, BOOLEAN only
+    "8" | BYTEARRAY <TestData18, 3>
+}
+```
+  
+\[Index\]の場合
+  
+```
+[Chunk : TestData1]
+{
+    0 | INT_32 // or [INT : SIZE<4>]
+    1 | INT_32
+    2 | INT_16
+    3 | BYTEARRAY <5, 7> //BYTEARRAY, 5 (or ComponentName) => DataLength, 7 => Count | 1, 2, 1, 1
+    4 | REF <TestData2> //or [REF : 1]
+    5 | FLOAT <SINGLE>
+    6 | BOOLEAN <1>
+    7 | ENUM <TestEnumValue, INT> //INT or BYTE, BOOLEAN only
+    8 | BYTEARRAY <TestData18, 3>
+}
+```
+  
+\[None\]の場合
+  
+```
+[Chunk : TestData1]
+{
+    INT_32 // or [INT : SIZE<4>]
+    INT_32
+    INT_16
+    BYTEARRAY <5, 7> //BYTEARRAY, 5 (or ComponentName) => DataLength, 7 => Count | 1, 2, 1, 1
+    REF <TestData2> //or [REF : 1]
+    FLOAT <SINGLE>
+    BOOLEAN <1>
+    ENUM <TestEnumValue, INT> //INT or BYTE, BOOLEAN only
+    BYTEARRAY <TestData18, 3>
+}
+```
+  
+---
+  
+例えば\[STBIN : 1\]と\[STBIN : 0\]はプログラムの始まりと終了を意味し、\[STBIN : 1\]以降は。  
+  
+---  
   
 \[Chunk : Name\]は一つのデータのまとまりを表し、具体的な例としては次のようになる。  
 
 例えば次のようなバイナリデータ  
-
----  
   
 \[Binary\]  
 10 00 00 00 30 00 80 00 00 00 01 00 00 00 16 00 00 00  
   
----  
-  
-がある場合、構造体記述は次のようになる。  
-  
----  
+がある場合、BinaryMappingにおける記述は次のようになる。  
   
 ```
 [Chunk : Test]  
 {
     INT_32
     INT_16
-    BYTEARRAY <4, 3> 
+    BYTEARRAY <4, 3>
 }
 ```
   
----  
-  
 この構造体をバイナリデータで示すと次のようになる。  
-  
----  
   
 \[10 00 00 00\] \[30 00\] \[80 00 00 00 01 00 00 00 16 00 00 00\]  
   
 ---  
   
-実際にはプログラム内の処理過程で「INT\_」以降の文字を識別したりすることで実現させているが、そのプログラム本体はまだまだ作りかけであるため現状は公開する域にない。  
+# ループ  
+  
+ループを表すコードはBinaryMappingでは次のようになる。IS_INDEXに入る数字はループの回数を表す
 
-
+```
+[LOOP => IS_INDEX <5>]
+{
+    "0" | BYTE_3
+    "1" | FLOAT <DOUBLE>
+    "2" | FLOAT <SINGLE>
+}
+```
+  
+上記のコードではIS_INDEXに入るループの数は固定されているが、次のように直接式を入力することも可能となっている  
+  
+```
+[LOOP => IS_INDEX <((4 + 8) + (6 - 3)) / 3>]
+{
+    "0" | BYTE_3
+    "1" | FLOAT <DOUBLE>
+    "2" | FLOAT <SINGLE>
+}
+```
