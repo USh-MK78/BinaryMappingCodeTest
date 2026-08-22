@@ -1,33 +1,49 @@
 [Name : Test]
-[Include : Test2.azbin]
+[Include : { Test2.azbin, TestSubFolder/Test20.azbin } ] 
+[MAP_ROOT : TestData1] //ルート要素
+[Identifier : Name] //Name, Index... => Ex. Name : "TEST" => ... | Index : 0 => ... | None : ...
 
 [STBIN : 1]
 
 [Chunk : TestData1]
 {
-    INT_32 // or [INT : SIZE<4>]
-    INT_32
-    INT_16
-    BYTEARRAY <5, 20> //BYTEARRAY, 5 (or ComponentName) => DataLength, 20 => Count
-    REF <TestData2> //or [REF : 1]
-
-    FLOAT <SINGLE>
-    BOOLEAN
-    ENUM <TestEnumValue, INT> //INT or BYTE, BOOLEAN only
+    "0" | INT_32 // or [INT : SIZE<4>]
+    "1" | INT_32
+    "2" | INT_16
+    "3" | BYTEARRAY <5, 7> //BYTEARRAY, 5 (or ComponentName) => DataLength, 7 => Count | 1, 2, 1, 1
+    "4" | REF <TestData2> //or [REF : 1]
+    "5" | FLOAT <SINGLE>
+    "6" | BOOLEAN <1>
+    "7" | ENUM <TestEnumValue, INT> //INT or BYTE, BOOLEAN only
+    "8" | BYTEARRAY <TestData18, 3>
 }
 
 [Chunk : TestData2]
 {
-    STRING <BYTE : 4, ENCODE : UTF-8>
-    UINT_16
-    [LOOP => [3]]
+    "0" | STRING <BYTE : 4, ENCODE : UTF_8>
+    "1" | UINT_16
+    //[LOOP <1>], [LOOP <1 + 3>], [LOOP <ChunkDataSize>], [LOOP <ChunkData[AttributeIndex]>]
+    [LOOP => IS_INDEX <((4 + 8) + (6 - 3)) / 3>]
     {
-        BYTE[3]
-        FLOAT <DOUBLE>
-        FLOAT <SINGLE>
+        "0" | BYTE_3
+        "1" | FLOAT <DOUBLE>
+        "2" | FLOAT <SINGLE>
     }
-    INT_32
-    [OFFSET : Number] //3 (INT32)
+    [LOOP => IS_LOOP <20, BLOCK=1>]
+    [LOOP => IS_LOOP <20, BLOCK=3>]
+    "2" | INT_32
+    "3" | INCLUDE_REF <2> //2 => Index
+    [OFFSET <8, TYPE=VALUE, POSITION=CURRENT, IsReverse=false>]
+    //[OFFSET <TestData2[1], TYPE=NAME, POSITION=CURRENT, IsReverse=false>]
+    //[OFFSET <TestData2[2], TYPE=NAME, POSITION=CURRENT, IsReverse=false>]
+}
+
+[Chunk : TestData18]
+{
+    "0" | INT_32
+    "1" | INT_64
+    "2" | BOOLEAN <4>
+    "3" | BOOLEAN <2>
 }
 
 [ENUM => SIZE : 6, TestEnumValue]
@@ -41,7 +57,6 @@
 }
 
 
-
-[STBIN : End]
+[STBIN : 0]
 
 

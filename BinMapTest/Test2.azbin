@@ -1,16 +1,23 @@
 [Name : Test2]
+[Identifier : Name] //Name, Index... => Ex. Name : "TEST" => ... | Index : 0 => ... | None : ...
 
 [STBIN : 1]
 
 [Chunk : TestData3]
 {
-    INT_32
-    INT_32
-    INT_16
-    BYTEARRAY <4, 4>
-    FLOAT <SINGLE>
-    BOOLEAN
-    BYTE[8]
+    "0" | INT_32
+    "1" | INT_32
+    "2" | INT_16
+    "3" | BYTEARRAY <4, 4>
+    "4" | FLOAT <SINGLE>
+    "5" | BOOLEAN <1> //True
+    "6" | BYTE_8 //数値はバイト数を表す
+}
+
+[Chunk : JMP_Map]
+{
+    //2つ目の引数にはオフセットかデータに紐づけられた名前が入る。OFFSETコマンドはストリーム上の位置を基本的に返すが、そのほかの値も格納させる
+    [OFFSET <0x00000008, TYPE=HEX, POSITION=CURRENT, IsReverse=false>] //FileBegin = ファイルの先頭, Current = 現在の位置, FileEnd = ファイルの終わり, DataBegin = データの先頭, Current = 現在の位置, DataEnd = データの終わり | IsReverse=逆向き (廃止の可能性あり) | TYPE=VALUE : 数値 (10進数または16進数で表現), TYPE=NAME : データに紐づけられた名前からオフセット値を取得
 }
 
 [STBIN : 0]

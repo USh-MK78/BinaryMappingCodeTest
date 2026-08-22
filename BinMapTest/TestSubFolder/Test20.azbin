@@ -1,0 +1,56 @@
+[Name : MultiIncludeTest]
+[Identifier : Name] //Name, Index... => Ex. Name : "TEST" => ... | Index : 0 => ... | None : ...
+
+
+[STBIN : 1]
+
+[Chunk : TestData20]
+{
+    "0" | STRING <BYTE : 8, ENCODE : UTF_8>
+    "1" | UINT_16
+    "2" | UINT_16
+    "3" | UINT_32
+    "4" | UINT_64
+    "5" | INT_16
+    "6" | BYTE_4
+    //"TESTData" | REF <IF_ELSE_CASE_Test>
+}
+
+//[Chunk : IF_ELSE_CASE_Test]
+//{
+//    "IS_TRUE" | BOOLEAN <1>
+//    [IF >> "IS_TRUE" == TRUE] //どちらか一つの要素を返す
+//    {
+//        //TRUE
+//    }
+//    ELSE
+//    {
+//        
+//    }
+//    "TEST_ENUMS" | ENUM <CASE_ENUM, INT>
+//    [CASE <<Param>, DEF_PARAM = 1>] //Paramの内容が次の要素と連動する (Param = INT ならば1, 2, 3, ... となる), CASEのいずれかを返す
+//    {
+//        1 => {
+//        
+//        },
+//        2 => {
+//        
+//        },
+//        3 => {
+//        
+//        },
+//    }
+//
+//}
+
+[ENUM => SIZE : 6, CASE_ENUM]
+{
+    <Test1 => 1>
+    <Test2 => 2>
+    <Test3 => 3>
+    <Test4 => 4>
+    <Test5 => 5>
+    <Test6 => 6>
+}
+
+[STBIN : 0]
