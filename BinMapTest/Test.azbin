@@ -2,6 +2,7 @@
 [Include : { Test2.azbin, TestSubFolder/Test20.azbin } ] 
 [MAP_ROOT : TestData1] //ルート要素
 [Identifier : Name] //Name, Index... => Ex. Name : "TEST" => ... | Index : 0 => ... | None : ...
+[MAP_MODE : MAPPING] //RW => 読み込みと書き込みを許可する (ただし値の代入が必要)。代入した値はそれぞれのオブジェクトに格納される, MAPPING => マッピングのみ (マッピングした内容はBinaryObject型に格納)
 
 [STBIN : 1]
 
@@ -10,12 +11,27 @@
     "0" | INT_32 // or [INT : SIZE<4>]
     "1" | INT_32
     "2" | INT_16
-    "3" | BYTEARRAY <5, 7> //BYTEARRAY, 5 (or ComponentName) => DataLength, 7 => Count | 1, 2, 1, 1
-    "4" | REF <TestData2> //or [REF : 1]
+    "3" | ARRAY <TYPE=CHUNK, LENGTH=7, ARRAY_DATA_01> //ComponentName, Count = 7
+    "ARRAY_SAMPLE" | REF <ARRAY_SAMPLE> //or <INDEX>
+    //"3" | BYTEARRAY <5, 7> //BYTEARRAY, 5 (or ComponentName) => DataLength, 7 => Count | 1, 2, 1, 1
+    "4" | REF <TestData2> //or REF <INDEX>
     "5" | FLOAT <SINGLE>
     "6" | BOOLEAN <1>
     "7" | ENUM <TestEnumValue, INT> //INT or BYTE, BOOLEAN only
-    "8" | BYTEARRAY <TestData18, 3>
+    "8" | ARRAY <TYPE=CHUNK, LENGTH=3, TestData18>
+    //"8" | BYTEARRAY <TestData18, 3>
+}
+
+[Chunk : ARRAY_SAMPLE]
+{
+    "BYTE_ARRAY" | ARRAY <TYPE=BYTE, LENGTH=3, SIZE=4>
+    "INT16_ARRAY" | ARRAY <TYPE=INT16, LENGTH=3>
+    "INT32_ARRAY" | ARRAY <TYPE=INT32, LENGTH=3>
+    "INT64_ARRAY" | ARRAY <TYPE=INT64, LENGTH=3>
+    "FLOAT_VALUE_ARRAY" | ARRAY <TYPE=FLOAT, LENGTH=3>
+    "SINGLE_VALUE_ARRAY" | ARRAY <TYPE=SINGLE, LENGTH=3>
+    "ENUM_VALUE_ARRAY" | ARRAY <TYPE=ENUM, LENGTH=3, TARGET=TestEnumValue2> //
+    "STRING_ARRAY" | ARRAY <TYPE=STRING, LENGTH=3>
 }
 
 [Chunk : TestData2]
@@ -46,9 +62,17 @@
     "3" | BOOLEAN <2>
 }
 
+[Chunk : ARRAY_DATA_01]
+{
+    "0" | BYTE_1
+    "1" | INT_16
+    "2" | BOOLEAN <1>
+    "3" | BOOLEAN <1>
+}
+
 [ENUM => SIZE : 6, TestEnumValue]
 {
-    <Test1 => 1>
+    <Test1 => 1> //<Name => Index>
     <Test2 => 2>
     <Test3 => 3>
     <Test4 => 4>
@@ -56,6 +80,15 @@
     <Test6 => 6>
 }
 
+[ENUM => SIZE : 6, TestEnumValue2]
+{
+    <L1 => 1>
+    <L2 => 2>
+    <L3 => 3>
+    <L4 => 4>
+    <L5 => 5>
+    <L6 => 6>
+}
 
 [STBIN : 0]
 

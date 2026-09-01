@@ -8,7 +8,8 @@
     "0" | INT_32
     "1" | INT_32
     "2" | INT_16
-    "3" | BYTEARRAY <4, 4>
+    "BYTE_ARRAY" | ARRAY <TYPE=BYTE, LENGTH=4, SIZE=4>
+    //"3" | BYTEARRAY <4, 4>
     "4" | FLOAT <SINGLE>
     "5" | BOOLEAN <1> //True
     "6" | BYTE_8 //数値はバイト数を表す
