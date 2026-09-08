@@ -130,3 +130,15 @@
     "2" | FLOAT <SINGLE>
 }
 ```
+---  
+  
+# 配列  
+配列を表すコードはBinaryMappingではARRAYで表現され、特定のTYPEでは第二引数以降で個別の設定ができる (現状こちらに関しては未完成の処理もあるため、完成次第追記する)。  
+
+  
+
+```
+"BYTE_ARRAY" | ARRAY <TYPE=BYTE, LENGTH=3, SIZE=4> //SIZE=バイト数
+ "ENUM_VALUE_ARRAY" | ARRAY <TYPE=ENUM, LENGTH=3, TARGET=TestEnumValue2> //TARGET -> [ENUM] キーワードから始まる列挙型
+"STRING_ARRAY" | ARRAY <TYPE=STRING, LENGTH=3> //LENGTH -> 文字列の長さ (固定)
+```
